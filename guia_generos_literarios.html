@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Géneros Literarios · El Mito y la Leyenda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oro: #c9a84c;
+    --oro-suave: #e8c97a;
+    --rojo-mito: #8b1a1a;
+    --rojo-claro: #c0392b;
+    --verde-leyenda: #1a4a2e;
+    --verde-claro: #27ae60;
+    --pergamino: #f5ead6;
+    --pergamino-oscuro: #e8d5b0;
+    --tinta: #1a0f00;
+    --gris-piedra: #3d3530;
+    --bg-dark: #0e0a05;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--tinta);
+    font-family: 'EB Garamond', Georgia, serif;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(26,74,46,0.12) 0%, transparent 50%);
+  }
+
+  /* PORTADA */
+  .portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 4rem 2rem;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23c9a84c' opacity='0.15'/%3E%3C/svg%3E");
+  }
+
+  .portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .emblema {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: flotar 4s ease-in-out infinite;
+  }
+
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .etiqueta-curso {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--oro);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+  }
+
+  .titulo-portada {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    color: var(--oro);
+    text-shadow: 0 0 40px rgba(201,168,76,0.4);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitulo-portada {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    color: var(--oro-suave);
+    opacity: 0.75;
+    margin-bottom: 3rem;
+  }
+
+  .linea-oro {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--oro), transparent);
+    margin: 1.5rem auto;
+  }
+
+  .intro-texto {
+    max-width: 700px;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--pergamino);
+    opacity: 0.85;
+    font-style: italic;
+  }
+
+  /* SECCIONES */
+  .seccion {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .seccion-titulo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  /* GÉNERO NARRATIVO */
+  .bloque-narrativo {
+    background: var(--pergamino);
+    border: 2px solid var(--oro);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 0 60px rgba(201,168,76,0.05);
+    margin-bottom: 4rem;
+  }
+
+  .bloque-narrativo::before {
+    content: '❧';
+    position: absolute;
+    top: -0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pergamino);
+    padding: 0 1rem;
+    color: var(--oro);
+    font-size: 1.4rem;
+  }
+
+  .bloque-narrativo h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    color: var(--gris-piedra);
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+
+  .bloque-narrativo p {
+    font-size: 1.12rem;
+    line-height: 1.95;
+    color: var(--gris-piedra);
+  }
+
+  .subgeneros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+  }
+
+  .subgenero-chip {
+    background: var(--pergamino-oscuro);
+    border: 1px solid var(--oro);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    color: var(--gris-piedra);
+    letter-spacing: 0.05em;
+  }
+
+  .subgenero-chip.destacado {
+    background: var(--oro);
+    color: var(--bg-dark);
+    font-weight: 600;
+  }
+
+  /* TARJETAS MITO / LEYENDA */
+  .duo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  @media (max-width: 700px) { .duo-grid { grid-template-columns: 1fr; } }
+
+  .tarjeta-tipo {
+    border-radius: 6px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .tarjeta-tipo:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.6);
+  }
+
+  .tarjeta-mito {
+    background: linear-gradient(145deg, #2a0a0a, #1a0505);
+    border: 2px solid var(--rojo-mito);
+    color: var(--pergamino);
+    box-shadow: 0 8px 30px rgba(139,26,26,0.3);
+  }
+
+  .tarjeta-leyenda {
+    background: linear-gradient(145deg, #0a2a14, #050f0a);
+    border: 2px solid var(--verde-leyenda);
+    color: var(--pergamino);
+    box-shadow: 0 8px 30px rgba(26,74,46,0.3);
+  }
+
+  .tarjeta-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .tarjeta-titulo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .tarjeta-mito .tarjeta-titulo { color: #e87070; }
+  .tarjeta-leyenda .tarjeta-titulo { color: #6ec98a; }
+
+  .tarjeta-concepto {
+    font-size: 1rem;
+    line-height: 1.85;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .caracteristicas-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .caracteristicas-lista li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .tarjeta-mito .caracteristicas-lista li::before { content: '⚡'; position: absolute; left: -0.2rem; font-size: 0.7rem; top: 0.2rem; }
+  .tarjeta-leyenda .caracteristicas-lista li::before { content: '🌿'; position: absolute; left: -0.2rem; font-size: 0.7rem; top: 0.2rem; }
+
+  /* TABLA COMPARATIVA */
+  .tabla-wrap {
+    background: var(--pergamino);
+    border: 2px solid var(--oro);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  .tabla-header-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    background: var(--gris-piedra);
+    color: var(--oro);
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+  }
+
+  .tabla-header-row div, .tabla-row div {
+    padding: 0.9rem 1.2rem;
+    border-right: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .tabla-header-row div:last-child, .tabla-row div:last-child { border-right: none; }
+
+  .tabla-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    border-top: 1px solid var(--pergamino-oscuro);
+    font-size: 0.95rem;
+    color: var(--gris-piedra);
+    transition: background 0.2s;
+  }
+
+  .tabla-row:hover { background: var(--pergamino-oscuro); }
+
+  .tabla-row .col-criterio {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    color: #5a4030;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .tabla-row .col-mito { color: var(--rojo-claro); }
+  .tabla-row .col-leyenda { color: var(--verde-claro); }
+
+  /* SIMILITUDES */
+  .similitudes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .similitud-card {
+    background: linear-gradient(145deg, #1a1005, #0e0a05);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 6px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .similitud-card:hover {
+    border-color: var(--oro);
+    transform: scale(1.03);
+  }
+
+  .similitud-icon { font-size: 2.2rem; display: block; margin-bottom: 0.7rem; }
+  .similitud-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    color: var(--oro-suave);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .similitud-desc { font-size: 0.92rem; color: var(--pergamino); opacity: 0.75; line-height: 1.7; }
+
+  /* MITOS Y LEYENDAS */
+  .ejemplos-titulo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.6rem;
+    text-align: center;
+    color: var(--oro);
+    margin-bottom: 0.5rem;
+  }
+
+  .ejemplos-subtitulo {
+    text-align: center;
+    color: var(--pergamino);
+    opacity: 0.6;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .ejemplos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem;
+    margin-bottom: 3rem;
+  }
+
+  .ejemplo-card {
+    border-radius: 6px;
+    padding: 2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .ejemplo-card:hover { transform: translateY(-4px); }
+
+  .ejemplo-card.mito-card {
+    background: linear-gradient(160deg, #1c0505, #0a0202);
+    border: 1px solid rgba(139,26,26,0.6);
+    box-shadow: 0 4px 20px rgba(139,26,26,0.2);
+  }
+
+  .ejemplo-card.leyenda-card {
+    background: linear-gradient(160deg, #051c0c, #020a05);
+    border: 1px solid rgba(26,74,46,0.6);
+    box-shadow: 0 4px 20px rgba(26,74,46,0.2);
+  }
+
+  .ejemplo-tipo-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.8rem;
+  }
+
+  .mito-card .ejemplo-tipo-badge { background: rgba(139,26,26,0.4); color: #e87070; border: 1px solid rgba(200,80,80,0.4); }
+  .leyenda-card .ejemplo-tipo-badge { background: rgba(26,74,46,0.4); color: #6ec98a; border: 1px solid rgba(80,180,100,0.4); }
+
+  .ejemplo-nombre {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--pergamino);
+    margin-bottom: 0.3rem;
+  }
+
+  .ejemplo-origen {
+    font-size: 0.78rem;
+    opacity: 0.5;
+    color: var(--pergamino);
+    font-style: italic;
+    margin-bottom: 0.9rem;
+  }
+
+  .ejemplo-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--pergamino);
+    opacity: 0.82;
+  }
+
+  .ejemplo-cita {
+    margin-top: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 4px;
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    border-left: 3px solid;
+  }
+
+  .mito-card .ejemplo-cita { background: rgba(139,26,26,0.15); border-color: var(--rojo-mito); color: #ffccc0; }
+  .leyenda-card .ejemplo-cita { background: rgba(26,74,46,0.15); border-color: var(--verde-leyenda); color: #c0ffd0; }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center;
+    color: var(--oro);
+    font-size: 1.5rem;
+    letter-spacing: 1rem;
+    opacity: 0.4;
+    margin: 2rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    color: var(--pergamino);
+    opacity: 0.4;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* SEPARADOR VISUAL */
+  .sep-seccion {
+    text-align: center;
+    padding: 2rem 0 0;
+    color: var(--oro);
+    opacity: 0.35;
+    font-size: 1.8rem;
+    letter-spacing: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="emblema">📖</div>
+  <p class="etiqueta-curso">Lengua Castellana · Género Narrativo</p>
+  <h1 class="titulo-portada">Géneros Literarios</h1>
+  <p class="subtitulo-portada">El Mito y la Leyenda</p>
+  <div class="linea-oro"></div>
+  <p class="intro-texto">
+    Desde los albores de la humanidad, los pueblos han narrado sus miedos, esperanzas y
+    maravillas a través de dos formas fundamentales: el mito y la leyenda. Exploraremos
+    sus conceptos, diferencias, similitudes y los vínculos entre los grandes mitos
+    universales y las leyendas del Huila.
+  </p>
+</section>
+
+<!-- GÉNERO NARRATIVO -->
+<div class="seccion">
+  <div class="bloque-narrativo">
+    <h2>¿Qué es el Género Narrativo?</h2>
+    <p>
+      El <strong>género narrativo</strong> es aquel en el que un narrador cuenta hechos —reales
+      o imaginarios— protagonizados por personajes que actúan en un tiempo y un espacio
+      determinados. Es uno de los tres grandes géneros literarios (junto al lírico y el dramático)
+      y es el más antiguo, pues nació con la palabra hablada mucho antes que la escritura.
+      Su función es transmitir experiencias, valores, creencias y visiones del mundo de una
+      generación a otra.
+    </p>
+    <div class="subgeneros">
+      <span class="subgenero-chip destacado">⚡ Mito</span>
+      <span class="subgenero-chip destacado">🌿 Leyenda</span>
+      <span class="subgenero-chip">Cuento</span>
+      <span class="subgenero-chip">Novela</span>
+      <span class="subgenero-chip">Fábula</span>
+      <span class="subgenero-chip">Epopeya</span>
+      <span class="subgenero-chip">Crónica</span>
+      <span class="subgenero-chip">Parábola</span>
+    </div>
+  </div>
+
+  <!-- CONCEPTO MITO Y LEYENDA -->
+  <div class="duo-grid">
+    <div class="tarjeta-tipo tarjeta-mito">
+      <span class="tarjeta-icon">⚡</span>
+      <h3 class="tarjeta-titulo">El Mito</h3>
+      <p class="tarjeta-concepto">
+        Narración de origen sagrado que explica el comienzo del mundo, de los dioses,
+        de la naturaleza y del ser humano. Es considerado verdad absoluta dentro
+        de la cultura que lo crea.
+      </p>
+      <ul class="caracteristicas-lista">
+        <li>Narra el origen de algo: el universo, la vida, el fuego, la muerte</li>
+        <li>Sus personajes son dioses, semidioses o fuerzas sobrenaturales</li>
+        <li>Pertenece al tiempo primordial (antes del tiempo histórico)</li>
+        <li>Tiene función religiosa o sagrada</li>
+        <li>Es anónimo y colectivo: toda la comunidad lo comparte</li>
+        <li>No se cuestiona: se cree como verdad fundacional</li>
+        <li>Explica lo inexplicable mediante lo sobrenatural</li>
+      </ul>
+    </div>
+    <div class="tarjeta-tipo tarjeta-leyenda">
+      <span class="tarjeta-icon">🌿</span>
+      <h3 class="tarjeta-titulo">La Leyenda</h3>
+      <p class="tarjeta-concepto">
+        Narración de tradición oral que mezcla hechos históricos reales con elementos
+        fantásticos. Está ligada a un lugar o personaje concreto y explica
+        fenómenos locales o regionales.
+      </p>
+      <ul class="caracteristicas-lista">
+        <li>Combina lo histórico con lo sobrenatural o maravilloso</li>
+        <li>Sus personajes suelen ser humanos (héroes, santos, personas del pueblo)</li>
+        <li>Ocurre en un tiempo y espacio identificables (un río, un pueblo, una fecha)</li>
+        <li>Tiene función cultural e identitaria: define la comunidad</li>
+        <li>Es anónima y oral, pero puede rastrearse a una región</li>
+        <li>Genera duda: puede creerse o no</li>
+        <li>Explica costumbres, topónimos o sucesos extraños locales</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TABLA DIFERENCIAS -->
+  <h2 class="seccion-titulo" style="color:var(--oro)">⚖️ Diferencias Clave</h2>
+  <div class="tabla-wrap">
+    <div class="tabla-header-row">
+      <div>Criterio</div>
+      <div>⚡ Mito</div>
+      <div>🌿 Leyenda</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Origen</div>
+      <div class="col-mito">Sagrado / religioso</div>
+      <div class="col-leyenda">Histórico-cultural</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Personajes</div>
+      <div class="col-mito">Dioses, semidioses, fuerzas cósmicas</div>
+      <div class="col-leyenda">Humanos, seres locales, santos</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Tiempo</div>
+      <div class="col-mito">Tiempo primordial (ab initio)</div>
+      <div class="col-leyenda">Tiempo histórico identificable</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Espacio</div>
+      <div class="col-mito">Cósmico / universal</div>
+      <div class="col-leyenda">Local / regional (un lugar real)</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Función principal</div>
+      <div class="col-mito">Explicar el origen del universo y lo sagrado</div>
+      <div class="col-leyenda">Explicar fenómenos y reforzar identidad local</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Credibilidad</div>
+      <div class="col-mito">Verdad absoluta (dentro de su cultura)</div>
+      <div class="col-leyenda">Entre la fe y la duda</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Elementos fantásticos</div>
+      <div class="col-mito">Totalmente sobrenaturales</div>
+      <div class="col-leyenda">Mezcla lo real con lo fantástico</div>
+    </div>
+    <div class="tabla-row">
+      <div class="col-criterio">Alcance</div>
+      <div class="col-mito">Universal / toda la civilización</div>
+      <div class="col-leyenda">Regional / comunidad específica</div>
+    </div>
+  </div>
+
+  <!-- SIMILITUDES -->
+  <h2 class="seccion-titulo" style="color:var(--oro)">🤝 Similitudes</h2>
+  <div class="similitudes-grid">
+    <div class="similitud-card">
+      <span class="similitud-icon">📣</span>
+      <p class="similitud-titulo">Tradición Oral</p>
+      <p class="similitud-desc">Ambos nacen de la palabra hablada y se transmiten de generación en generación antes de ser escritos.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">👤</span>
+      <p class="similitud-titulo">Anonimato</p>
+      <p class="similitud-desc">No tienen un autor individual conocido; son creaciones colectivas del pueblo.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">✨</span>
+      <p class="similitud-titulo">Elementos sobrenaturales</p>
+      <p class="similitud-desc">Los dos incluyen seres, poderes o eventos que escapan a la lógica cotidiana.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">🎭</span>
+      <p class="similitud-titulo">Función narrativa</p>
+      <p class="similitud-desc">Los dos pertenecen al género narrativo y cuentan una historia con personajes y conflictos.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">🌍</span>
+      <p class="similitud-titulo">Identidad cultural</p>
+      <p class="similitud-desc">Los dos construyen y sostienen la identidad de una comunidad: sus valores, miedos y esperanzas.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">📚</span>
+      <p class="similitud-titulo">Variantes</p>
+      <p class="similitud-desc">Los dos cambian con el tiempo y tienen versiones distintas según la región o época.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">🔍</span>
+      <p class="similitud-titulo">Explicación del mundo</p>
+      <p class="similitud-desc">Los dos intentan responder preguntas sobre el origen, el comportamiento humano o lo desconocido.</p>
+    </div>
+    <div class="similitud-card">
+      <span class="similitud-icon">🏛️</span>
+      <p class="similitud-titulo">Patrimonio inmaterial</p>
+      <p class="similitud-desc">Los dos son patrimonio cultural de los pueblos y fuente de estudio para la literatura y la antropología.</p>
+    </div>
+  </div>
+
+  <!-- MITOS UNIVERSALES -->
+  <div class="sep-seccion">· · · · ·</div>
+
+  <h2 class="ejemplos-titulo" style="margin-top:3rem">⚡ Mitos Universales</h2>
+  <p class="ejemplos-subtitulo">Grandes narraciones sagradas que distintas culturas del mundo han contado</p>
+
+  <div class="ejemplos-grid">
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Grecia</span>
+      <h3 class="ejemplo-nombre">Prometeo y el Fuego</h3>
+      <p class="ejemplo-origen">Mitología griega — Universal</p>
+      <p class="ejemplo-desc">
+        El titán Prometeo robó el fuego a los dioses del Olimpo para dárselo a los seres humanos,
+        que vivían en la oscuridad. Zeus lo castigó encadenándolo a una roca donde un águila
+        devoraba su hígado eternamente.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el origen del fuego, la técnica humana y la relación entre dioses y hombres.
+      </div>
+    </div>
+
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Azteca</span>
+      <h3 class="ejemplo-nombre">El Quinto Sol</h3>
+      <p class="ejemplo-origen">Mitología azteca — Mesoamérica</p>
+      <p class="ejemplo-desc">
+        Los dioses se sacrificaron a sí mismos para crear el quinto sol (el nuestro). Dos dioses
+        saltaron a una hoguera cósmica: Nanahuatzin, humilde y lleno de costras, y Tecuciztecatl,
+        orgulloso. El primero saltó primero y se convirtió en el Sol; el segundo en la Luna.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el origen del Sol y la Luna, y la necesidad del sacrificio humano para mantenerlos.
+      </div>
+    </div>
+
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Nórdica</span>
+      <h3 class="ejemplo-nombre">Yggdrasil, el Árbol del Mundo</h3>
+      <p class="ejemplo-origen">Mitología nórdica — Escandinavia</p>
+      <p class="ejemplo-desc">
+        Un inmenso fresno llamado Yggdrasil conecta los nueve mundos del cosmos nórdico.
+        Sus ramas tocan el cielo, sus raíces llegan al reino de los muertos. En su copa anida
+        un águila, en sus raíces serpientes, y una ardilla mensajera corre entre ellos.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> la estructura del universo y la interconexión de todos los seres.
+      </div>
+    </div>
+
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Egipto</span>
+      <h3 class="ejemplo-nombre">Osiris, Isis y la Muerte</h3>
+      <p class="ejemplo-origen">Mitología egipcia — Norte de África</p>
+      <p class="ejemplo-desc">
+        Osiris, dios de la vida, fue asesinado y despedazado por su hermano Set. Su esposa Isis
+        reunió los pedazos de su cuerpo y lo resucitó temporalmente para concebir a Horus,
+        quien luego derrotó a Set y restauró el orden cósmico.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el ciclo de la muerte y resurrección, el origen de la vida tras la muerte (Más Allá).
+      </div>
+    </div>
+
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Muisca</span>
+      <h3 class="ejemplo-nombre">Bochica y el Diluvio</h3>
+      <p class="ejemplo-origen">Mitología muisca — Colombia</p>
+      <p class="ejemplo-desc">
+        El dios Chibchacum inundó la Sabana de Bogotá. El héroe cultural Bochica apareció en
+        el cielo y con su bastón abrió una grieta en las rocas de Tequendama, creando la
+        famosa cascada y drenando las aguas que ahogaban al pueblo muisca.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el origen del Salto del Tequendama y la intervención divina en los desastres naturales.
+      </div>
+    </div>
+
+    <div class="ejemplo-card mito-card">
+      <span class="ejemplo-tipo-badge">⚡ Génesis</span>
+      <h3 class="ejemplo-nombre">La Creación del Mundo</h3>
+      <p class="ejemplo-origen">Tradición judeocristiana — Universal</p>
+      <p class="ejemplo-desc">
+        En el principio, Dios creó el cielo y la tierra en seis días. El séptimo descansó.
+        Creó la luz, las aguas, las plantas, los astros, los animales y finalmente al hombre
+        y la mujer a su imagen y semejanza.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el origen del cosmos, del ser humano y el sentido de la existencia.
+      </div>
+    </div>
+  </div>
+
+  <!-- LEYENDAS DEL HUILA -->
+  <div class="sep-seccion">· · · · ·</div>
+
+  <h2 class="ejemplos-titulo" style="margin-top:3rem">🌿 Leyendas del Huila</h2>
+  <p class="ejemplos-subtitulo">Narraciones del pueblo huilense que mezclan historia, naturaleza y misterio</p>
+
+  <div class="ejemplos-grid">
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 Neiva · Río Magdalena</span>
+      <h3 class="ejemplo-nombre">La Madre de Agua</h3>
+      <p class="ejemplo-origen">Leyenda huilense — Región del Magdalena</p>
+      <p class="ejemplo-desc">
+        Una mujer hermosa de cabellos largos y piel verde-azulada emerge de las orillas del río
+        Magdalena en noches de luna. Atrae a pescadores y bañistas con su belleza y su canto,
+        y los arrastra al fondo del río para no dejarlos volver.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> los ahogamientos en el Magdalena y protege el río de quienes no lo respetan.
+      </div>
+    </div>
+
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 Serranía de la Ceja</span>
+      <h3 class="ejemplo-nombre">El Mohán</h3>
+      <p class="ejemplo-origen">Leyenda huilense y del Tolima Grande</p>
+      <p class="ejemplo-desc">
+        Ser misterioso, mitad hombre mitad espíritu, que habita en las riberas del Magdalena
+        y sus afluentes. Tiene cabello largo y enredado, fuma tabaco y seduce a las mujeres.
+        Asusta a los pescadores, enreda sus redes y hace desaparecer las embarcaciones.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> las desapariciones en los ríos y la necesidad de respetar las aguas y la naturaleza.
+      </div>
+    </div>
+
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 San Agustín · Arqueológica</span>
+      <h3 class="ejemplo-nombre">Las Estatuas de San Agustín</h3>
+      <p class="ejemplo-origen">Leyenda del Alto Magdalena — Huila</p>
+      <p class="ejemplo-desc">
+        Se dice que las gigantescas estatuas del parque arqueológico son guardianes de espíritus
+        ancestrales. Quien las profana o roba una piedra del lugar sufre desgracias. Los indígenas
+        locales cuentan que de noche las estatuas se mueven y protegen los fuegos sagrados.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el origen sagrado de la cultura agustiniana y el respeto que merece el lugar.
+      </div>
+    </div>
+
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 Campoalegre · Yaguará</span>
+      <h3 class="ejemplo-nombre">La Llorona</h3>
+      <p class="ejemplo-origen">Leyenda huilense — versión regional</p>
+      <p class="ejemplo-desc">
+        El llanto de una mujer vestida de blanco recorre los caminos veredales del Huila en las
+        noches oscuras. Llora sin parar, buscando a sus hijos que perdió o ahogó. Quien la sigue
+        termina perdido en la selva o enloquecido. Los arrieros antiguos le rezaban al pasar.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> el dolor de la pérdida y advierte contra salir solo de noche por los caminos.
+      </div>
+    </div>
+
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 Hobo · Algeciras</span>
+      <h3 class="ejemplo-nombre">El Poira</h3>
+      <p class="ejemplo-origen">Leyenda huilense — Cordillera Oriental</p>
+      <p class="ejemplo-desc">
+        Un duende travieso que habita en los cafetales y potreros del Huila. Rapta a los niños
+        que andan solos, les enreda el cabello durante la noche y los tiene escondidos entre
+        las matas de plátano. Los campesinos le dejan ofrendas de tabaco para que no los moleste.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> las desapariciones de niños en zonas rurales y enseña a los pequeños a no alejarse solos.
+      </div>
+    </div>
+
+    <div class="ejemplo-card leyenda-card">
+      <span class="ejemplo-tipo-badge">🌿 Timaná · Sur del Huila</span>
+      <h3 class="ejemplo-nombre">La Cacica Timanaé</h3>
+      <p class="ejemplo-origen">Leyenda histórica — Pueblo Yalcón</p>
+      <p class="ejemplo-desc">
+        La valiente cacica del pueblo Yalcón del sur del Huila prefirió arrojarse al abismo
+        junto con su pueblo antes de ser sometida por los conquistadores españoles. Su espíritu
+        guerrero se dice que aún protege las montañas de Timaná y aparece a quienes defienden
+        la tierra.
+      </p>
+      <div class="ejemplo-cita">
+        <strong>Explica:</strong> la resistencia indígena ante la conquista y el orgullo identitario huilense.
+      </div>
+    </div>
+  </div>
+
+  <!-- RECAPITULACIÓN FINAL -->
+  <div class="bloque-narrativo" style="margin-top:2rem">
+    <h2>📌 En resumen: ¿Mito o Leyenda?</h2>
+    <p>
+      Tanto el mito como la leyenda son formas esenciales del género narrativo oral.
+      El <strong>mito</strong> apunta hacia lo universal y cósmico: explica el origen del mundo
+      y lo sagrado, con personajes divinos en un tiempo sin tiempo. La <strong>leyenda</strong>
+      apunta hacia lo local y humano: narra hechos extraordinarios ligados a un lugar y una
+      comunidad real. Los mitos universales como el de Prometeo, Bochica o la Creación
+      responden las grandes preguntas de la humanidad; las leyendas del Huila como el Mohán,
+      la Madre de Agua o la Cacica Timanaé construyen la identidad huilense y guardan
+      la memoria del territorio.
+    </p>
+    <div class="subgeneros" style="margin-top:1.5rem">
+      <span class="subgenero-chip">Mito → Origen cósmico</span>
+      <span class="subgenero-chip">Leyenda → Identidad local</span>
+      <span class="subgenero-chip">Ambos → Narración oral anónima</span>
+      <span class="subgenero-chip">Ambos → Función cultural</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  I.E. San Antonio · Sede Palacio · Neiva, Huila · Lengua Castellana
+  <br>Material pedagógico de uso educativo
+</footer>
+
+</body>
+</html>
